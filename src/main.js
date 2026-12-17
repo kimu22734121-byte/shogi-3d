@@ -151,6 +151,8 @@ window.addEventListener('resize', () => { if (mode !== 'title') setTimeout(apply
 
 // ---- 対局開始 ----
 function startGame(g) {
+  thinkGen++;
+  $('#thinking').hidden = true;
   game = g;
   mode = g.kind === 'tsume' ? 'tsume' : g.result ? 'review' : 'play';
   view = game.moves.length;
@@ -440,6 +442,13 @@ async function maybeCPU() {
   if (gen !== thinkGen || mode !== 'play' || game.result) return;
   $('#thinking').hidden = true;
   if (!res.move) return;
+  if (!atLatest()) {
+    // 棋譜を見返している間に CPU が指したら最新の局面に戻す
+    view = game.moves.length;
+    refresh(true);
+    markKifu();
+    updateModeBanner();
+  }
   // 上級以上は詰みを読み切ったら投了する
   if (game.level >= 3 && res.score <= -1e8 / 2 && game.moves.length > 20) {
     finish({ winner: playerSide(), reason: 'CPUが投了しました', kif: '投了' });
@@ -583,7 +592,7 @@ function menuNew() {
 }
 
 function menuUndo() {
-  if (busy && mode !== 'play') return;
+  if (busy) return;
   thinkGen++;
   $('#thinking').hidden = true;
   if (!atLatest()) { view = game.moves.length; }
@@ -1024,7 +1033,7 @@ if (window.innerHeight < 520) $('#kifu').classList.add('closed');
   $('#loading').classList.add('done');
   setTimeout(() => $('#loading').remove(), 800);
   // テスト・デバッグ用のフック
-  window.__shogi = { get busy() { return busy; }, get mode() { return mode; }, canMove, get view() { return view; }, scene, get game() { return game; }, get pos() { return pos; }, playMove: (u) => playMove(fromUSI(u), true), startGame, newGameObject, settings, goto, startTsume, openTsumeList, menuJudge };
+  window.__shogi = { audio, get busy() { return busy; }, get mode() { return mode; }, canMove, get view() { return view; }, scene, get game() { return game; }, get pos() { return pos; }, playMove: (u) => playMove(fromUSI(u), true), startGame, newGameObject, settings, goto, startTsume, openTsumeList, menuJudge };
 })();
 
 export { mkMove, OU, PROMOTABLE, deadSquare, unpromote, PIECE_NAME, sideName, mateLength };

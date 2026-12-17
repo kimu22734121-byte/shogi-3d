@@ -1,4 +1,4 @@
-import { Position, HIRATE, toUSI, fromUSI } from '../src/shogi.js';
+import { Position, HIRATE, toUSI, fromUSI, repetitionResult, impasseResult } from '../src/shogi.js';
 function perft(p, d) {
   if (d === 0) return 1;
   const ms = p.legalMoves(); if (d === 1) return ms.length;
@@ -18,5 +18,25 @@ ok &&= !drop.includes('P*9b');
 q = Position.fromSFEN('4k4/9/9/9/9/9/4P4/9/4K4 b P 1');
 const d2 = q.legalMoves().map(toUSI).filter(s => s.startsWith('P*5'));
 console.log('nifu excluded:', d2.length === 0); ok &&= d2.length === 0;
-console.log(q.toSFEN());
+// 千日手
+{
+  const p = Position.fromSFEN(HIRATE);
+  const hist = [{ key: p.key(), side: p.side, check: p.inCheck() }];
+  let res = null;
+  for (let i = 0; i < 12; i++) {
+    p.doMove(fromUSI(['5i5h', '5a5b', '5h5i', '5b5a'][i % 4]));
+    hist.push({ key: p.key(), side: p.side, check: p.inCheck() });
+    res = repetitionResult(hist);
+    if (res && i < 11) break;
+  }
+  console.log('sennichite:', res && res.type);
+  ok &&= !!res && res.type === 'sennichite';
+}
+// 持将棋（双方入玉）
+{
+  const p = Position.fromSFEN('4K4/9/9/9/9/9/9/9/4k4 b RB2G2S2N2L9Prb2g2s2n2l9p 1');
+  const r = impasseResult(p);
+  console.log('jishogi:', r && r.type);
+  ok &&= !!r && r.type === 'jishogi';
+}
 process.exit(ok ? 0 : 1);

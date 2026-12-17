@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import {
   makeFaceTextures, makeSideTexture, makeBoardTop, makeWoodTexture, makeTatami,
-  makeBlobShadow, makeNumberTexture, PIECE_SHAPE, canvas, tex,
+  makeBlobShadow, makeNumberTexture, PIECE_SHAPE, canvas, tex, makeGrain,
 } from './textures.js';
 import { OU, HI, KA, KI, GI, KE, KY, FU, unpromote, isPromoted, mFrom, mTo, mProm, isDrop, dropType } from './shogi.js';
 
@@ -265,8 +265,20 @@ export class Scene3D {
     const g = new THREE.Group();
     this.boardGroup = g;
     const sideWood = { base: [230, 192, 126], dark: [200, 150, 84], light: [244, 214, 160], freq: 0.03, seed: 11, contrast: 0.6 };
-    const sideT = makeWoodTexture(sideWood, 1024, 512);
-    const endT = makeWoodTexture({ ...sideWood, seed: 12, base: [226, 186, 120] }, 1024, 512);
+    // 側面：下に行くほど少し暗く（床からの陰）
+    const shaded = (opt) => {
+      const c = makeGrain(1024, 512, opt);
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 0, 512);
+      g.addColorStop(0, 'rgba(255,240,210,0.10)');
+      g.addColorStop(0.08, 'rgba(0,0,0,0)');
+      g.addColorStop(1, 'rgba(60,30,10,0.32)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 1024, 512);
+      return tex(c);
+    };
+    const sideT = shaded(sideWood);
+    const endT = shaded({ ...sideWood, seed: 12, base: [226, 186, 120] });
     this.topTex = makeBoardTop({ SW, SD, MX, MZ }, false);
     const mTop = new THREE.MeshStandardMaterial({ map: this.topTex, roughness: 0.62 });
     const mSide = new THREE.MeshStandardMaterial({ map: sideT, roughness: 0.7 });

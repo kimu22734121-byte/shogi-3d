@@ -68,7 +68,7 @@ export class Audio {
     const s = this.settings;
     const t = this.ctx.currentTime;
     this.seBus.gain.setTargetAtTime(s.seOn ? s.seVol : 0, t, 0.05);
-    this.bgmBus.gain.setTargetAtTime(s.bgmOn ? s.bgmVol * 0.7 : 0, t, 0.3);
+    this.bgmBus.gain.setTargetAtTime(s.bgmOn ? s.bgmVol * 1.8 : 0, t, 0.3);
     if (s.bgmOn) this.startBGM(); else this.stopBGM();
   }
 

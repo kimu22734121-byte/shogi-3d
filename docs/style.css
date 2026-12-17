@@ -89,7 +89,7 @@ button { font-family: inherit; cursor: pointer; }
 .menu-items button:hover { filter: brightness(1.25); }
 .menu-items button:active { transform: translateY(1px); filter: brightness(.9); }
 .menu-items button:disabled { opacity: .38; filter: grayscale(1); cursor: default; }
-.menu-items b { font-weight: 700; font-size: calc(var(--menuW) * .155); word-break: keep-all; white-space: nowrap; line-height: 1.05; letter-spacing: .02em; text-align: center; writing-mode: horizontal-tb; }
+.menu-items b { font-weight: 700; font-size: calc(var(--menuW) * .145); word-break: keep-all; white-space: nowrap; line-height: 1.05; letter-spacing: .02em; text-align: center; writing-mode: horizontal-tb; }
 .ic { display: block; width: 88%; aspect-ratio: 1; margin: auto; background: #e9e4da; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
 .ic-new { --m: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M16 3l7 3 2 21H7L9 6z" fill="black"/><path d="M8 29h16" stroke="black" stroke-width="2"/></svg>'); }
 .ic-save { --m: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M4 4h20l4 4v20H4z M9 4v8h13V4 M8 18h16v10H8z" fill="black" fill-rule="evenodd"/></svg>'); }
