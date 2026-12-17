@@ -1,0 +1,67 @@
+{
+  "name": "shogi-3d",
+  "version": "1.0.0",
+  "description": "3D将棋ゲーム（ブラウザ / Windows）",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "test": "node test/perft.mjs && node test/tsume.mjs && node test/kifu.mjs",
+    "start": "npm run build && electron .",
+    "dist:win": "npm run build && electron-builder --win nsis --x64"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kimu22734121-byte/shogi-3d.git"
+  },
+  "author": "shogi-3d",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/kimu22734121-byte/shogi-3d/issues"
+  },
+  "homepage": "https://github.com/kimu22734121-byte/shogi-3d#readme",
+  "devDependencies": {
+    "electron": "^45.8.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  },
+  "type": "module",
+  "build": {
+    "appId": "io.github.shogi3d",
+    "productName": "shogi-3d",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "docs/**",
+      "electron/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "shogi-3d 将棋",
+      "artifactName": "shogi-3d-Setup.exe",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "language": "1041"
+    }
+  }
+}
