@@ -1,0 +1,40 @@
+# Windows 版インストーラー（shogi-3d-Setup.exe）を作って GitHub のリリースに置く
+# 実行方法: v1.0.0 のようなタグを push する、または Actions 画面から手動実行
+name: Windows版をビルドしてリリース
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npx electron-builder --win nsis --x64 --publish never
+      - name: バージョン名
+        id: ver
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then echo "tag=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT; else echo "tag=v$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT; fi
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: shogi-3d ${{ steps.ver.outputs.tag }}
+          make_latest: true
+          files: dist/shogi-3d-Setup.exe
+          body: |
+            shogi-3d Windows版のインストーラーです。
+            `shogi-3d-Setup.exe` をダウンロードしてダブルクリックするとインストールできます。
+            （署名なしのため、Windows の SmartScreen が表示された場合は「詳細情報」→「実行」を選んでください）

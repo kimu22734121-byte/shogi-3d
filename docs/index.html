@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1a1510">
+<title>shogi-3d 将棋</title>
+<link rel="icon" href="icons/icon.png">
+<link rel="apple-touch-icon" href="icons/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="gl"></canvas>
+  <div id="vignette"></div>
+
+  <!-- タイトル画面 -->
+  <section id="title" class="screen">
+    <div class="title-bg"></div>
+    <div class="title-inner">
+      <div class="title-logo">
+        <div class="seal">棋</div>
+        <h1>将棋</h1>
+        <div class="sub">SHOGI&nbsp;3D</div>
+        <div class="tagline">木の香る盤で、一局。</div>
+      </div>
+      <div class="title-buttons">
+        <button class="tbtn" id="btnContinue" hidden>続きから</button>
+        <button class="tbtn primary" id="btnStart">スタート</button>
+        <button class="tbtn" id="btnTsume">詰将棋</button>
+        <button class="tbtn" id="btnSettings">設定</button>
+        <button class="tbtn" id="btnQuit" hidden>終了</button>
+      </div>
+    </div>
+    <a id="btnDownload" class="dl" href="https://github.com/kimu22734121-byte/shogi-3d/releases/latest/download/shogi-3d-Setup.exe" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M3 5.5l7.5-1v7H3zm8.5-1.2L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zm8.5 0H21V21l-9.5-1.3z"/></svg>
+      Windows版をダウンロード
+    </a>
+    <div class="credit">© shogi-3d</div>
+  </section>
+
+  <!-- 対局画面の UI -->
+  <section id="hud" hidden>
+    <div class="bar top" id="barTop">
+      <span class="mark" id="markTop">☖</span>
+      <span class="name" id="nameTop">CPU</span>
+      <span class="lbl">時間</span><span class="time" id="timeTop">00:00:00</span>
+      <span class="turn" id="turnTop"></span>
+    </div>
+    <div class="bar bottom" id="barBottom">
+      <span class="mark" id="markBottom">☗</span>
+      <span class="name" id="nameBottom">あなた</span>
+      <span class="lbl">時間</span><span class="time" id="timeBottom">00:00:00</span>
+      <span class="turn" id="turnBottom"></span>
+    </div>
+
+    <nav id="menu">
+      <button class="menu-toggle" id="menuToggle" aria-label="メニュー"><span>▶</span></button>
+      <div class="menu-items">
+        <button data-act="new"><i class="ic ic-new"></i><b>新規<br>対局</b></button>
+        <button data-act="save"><i class="ic ic-save"></i><b>保存<br>読込</b></button>
+        <div class="gap"></div>
+        <button data-act="undo"><i class="ic ic-undo"></i><b>待った</b></button>
+        <button data-act="resume"><i class="ic ic-resume"></i><b>再開</b></button>
+        <button data-act="hint"><i class="ic ic-hint"></i><b>ヒント</b></button>
+        <button data-act="judge"><i class="ic ic-judge"></i><b>形勢</b></button>
+        <button data-act="resign"><i class="ic ic-resign"></i><b>投了</b></button>
+        <div class="gap grow"></div>
+        <button data-act="settings"><i class="ic ic-settings"></i><b>設定</b></button>
+        <button data-act="exit"><i class="ic ic-exit"></i><b>終了</b></button>
+      </div>
+    </nav>
+
+    <div id="kifu">
+      <button class="kifu-tab" id="kifuToggle" aria-label="棋譜の表示切替">▼</button>
+      <div class="kifu-body">
+        <ol id="kifuList"></ol>
+        <div class="kifu-nav">
+          <button data-nav="first" aria-label="最初">⏮</button>
+          <button data-nav="prev" aria-label="戻る">◀</button>
+          <button data-nav="next" aria-label="進む">▶</button>
+          <button data-nav="last" aria-label="最後">⏭</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modeBanner" hidden></div>
+    <div id="banner"></div>
+    <div id="toast"></div>
+    <div id="thinking" hidden><span></span><span></span><span></span></div>
+    <div id="promote" hidden>
+      <button id="promYes"><span class="pc" id="promYesPc"></span>成る</button>
+      <button id="promNo"><span class="pc" id="promNoPc"></span>成らない</button>
+    </div>
+  </section>
+
+  <div id="modal" hidden><div class="dialog" id="dialog"></div></div>
+  <div id="rotate"><div><div class="phone"></div>横向きにしてお楽しみください</div></div>
+  <div id="loading"><div class="ld-seal">棋</div><div class="ld-text">盤を用意しています…</div></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
